@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Device frame base styles */
+.device-frame {
+  position: relative;
+  display: inline-block;
+}
+
+.device-frame-inner {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Device-specific frame styles */
+.frame-iphone {
+  background: #1a1a1a;
+  border: 10px solid #1a1a1a;
+  box-shadow:
+    0 0 0 2px #555,
+    0 30px 80px rgba(0,0,0,0.8),
+    inset 0 0 0 1px #333;
+}
+
+.frame-samsung {
+  background: #111;
+  border: 9px solid #111;
+  box-shadow:
+    0 0 0 2px #444,
+    0 30px 80px rgba(0,0,0,0.8),
+    inset 0 0 0 1px #222;
+}
+
+.frame-android {
+  background: #0a0a0a;
+  border: 8px solid #0a0a0a;
+  box-shadow:
+    0 0 0 2px #333,
+    0 30px 80px rgba(0,0,0,0.8),
+    inset 0 0 0 1px #1a1a1a;
+}
+
+/* Dynamic Island / Notch */
+.device-island {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.device-island-pill {
+  width: 120px;
+  height: 34px;
+  border-radius: 20px;
+}
+
+.device-island-notch {
+  width: 150px;
+  height: 28px;
+  border-radius: 0 0 20px 20px;
+}
+
+.device-island-punch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Home indicator */
+.device-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 5px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 3px;
+  pointer-events: none;
+}
