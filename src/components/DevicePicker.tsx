@@ -2,18 +2,13 @@ import { useState } from "react";
 import { DEVICES, MANUFACTURERS, DEFAULT_DEVICE_ID, getDevicesByManufacturer } from "../data/devices";
 import type { Device, Manufacturer } from "../data/devices";
 import UrlInput from "./UrlInput";
+import ManufacturerLogo from "./ManufacturerLogo";
+import DeviceSilhouette from "./DeviceSilhouette";
 
 interface Props {
   onLaunch: (device: Device, url: string) => void;
   initialUrl?: string;
 }
-
-const MANUFACTURER_ICONS: Record<Manufacturer, string> = {
-  Apple: "🍎",
-  Samsung: "🔵",
-  Xiaomi: "🟠",
-  Google: "🔴",
-};
 
 const MANUFACTURER_LABELS: Record<Manufacturer, string> = {
   Apple: "Apple",
@@ -53,25 +48,29 @@ export default function DevicePicker({ onLaunch, initialUrl = "" }: Props) {
         <div>
           <p className="text-sm font-medium text-gray-500 mb-3">בחר יצרן</p>
           <div className="flex gap-2 flex-wrap">
-            {MANUFACTURERS.map((mfr) => (
-              <button
-                key={mfr}
-                onClick={() => {
-                  setActiveManufacturer(mfr);
-                  // Auto-select first device of new manufacturer
-                  const first = getDevicesByManufacturer(mfr)[0];
-                  if (first) setSelectedDeviceId(first.id);
-                }}
-                className="px-5 py-2.5 rounded-xl font-medium text-sm transition-all"
-                style={
-                  activeManufacturer === mfr
-                    ? { background: "#1A56DB", color: "#fff", boxShadow: "0 2px 8px rgba(26,86,219,0.3)" }
-                    : { background: "#fff", color: "#374151", border: "1.5px solid #e5e7eb" }
-                }
-              >
-                {MANUFACTURER_ICONS[mfr]} {MANUFACTURER_LABELS[mfr]}
-              </button>
-            ))}
+            {MANUFACTURERS.map((mfr) => {
+              const isActive = activeManufacturer === mfr;
+              return (
+                <button
+                  key={mfr}
+                  onClick={() => {
+                    setActiveManufacturer(mfr);
+                    // Auto-select first device of new manufacturer
+                    const first = getDevicesByManufacturer(mfr)[0];
+                    if (first) setSelectedDeviceId(first.id);
+                  }}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all"
+                  style={
+                    isActive
+                      ? { background: "#1A56DB", color: "#fff", boxShadow: "0 2px 8px rgba(26,86,219,0.3)" }
+                      : { background: "#fff", color: "#374151", border: "1.5px solid #e5e7eb" }
+                  }
+                >
+                  <ManufacturerLogo manufacturer={mfr} size={16} active={isActive} />
+                  {MANUFACTURER_LABELS[mfr]}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -95,25 +94,9 @@ export default function DevicePicker({ onLaunch, initialUrl = "" }: Props) {
                       : { border: "1.5px solid #e5e7eb" }
                   }
                 >
-                  {/* Phone silhouette */}
-                  <div
-                    className="flex items-center justify-center"
-                    style={{
-                      width: 36,
-                      height: 60,
-                      background: isSelected ? "#1A56DB" : "#e5e7eb",
-                      borderRadius: device.frameStyle.borderRadius / 4,
-                      transition: "background 0.15s",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: 24,
-                        height: 42,
-                        background: isSelected ? "rgba(255,255,255,0.3)" : "#9ca3af",
-                        borderRadius: device.frameStyle.borderRadius / 6,
-                      }}
-                    />
+                  {/* Realistic device silhouette */}
+                  <div className="flex items-center justify-center" style={{ minHeight: 80 }}>
+                    <DeviceSilhouette device={device} height={80} />
                   </div>
                   <div>
                     <p
